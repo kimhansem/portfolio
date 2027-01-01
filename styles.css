@@ -35,6 +35,54 @@ a {
   text-decoration: none;
 }
 
+/* Code Animation Lab을 오갈 때 색이 서서히 바뀐다: 내용이 빠지고, 배경과 메뉴 색이 바뀌고, 새 내용이 나타난다.
+ * 랩은 배경·메뉴·내용의 이름이 달라서(code-motion/style.css) 짝이 없는 그림(:only-child)이 되고, 그때만 움직인다.
+ * 밝은 페이지끼리는 이름이 같아서 바로 바뀐다. 지원하지 않는 브라우저에서도 바로 바뀐다 */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+.site-header {
+  view-transition-name: header;
+}
+
+main {
+  view-transition-name: content;
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation: none;
+}
+
+::view-transition-old(*):not(:only-child) {
+  display: none;
+}
+
+::view-transition-new(*):only-child {
+  animation: appear-in .5s ease both;
+}
+
+::view-transition-old(content):only-child,
+::view-transition-old(lab-content):only-child {
+  animation: appear-in .2s ease reverse both;
+}
+
+::view-transition-new(content):only-child,
+::view-transition-new(lab-content):only-child {
+  animation: appear-in .3s ease .25s both;
+}
+
+@keyframes appear-in {
+  from {
+    opacity: 0;
+  }
+}
+
 /* Header */
 
 .site-header {
