@@ -9,7 +9,7 @@ main { padding: 24px var(--side) 64px; }
 /* 한 줄에 많아야 6장. 넓은 화면에서는 장수 대신 크기가 커진다 */
 #grid { --gap: clamp(14px, 1.4vw, 20px); display: grid; grid-template-columns: repeat(auto-fill, minmax(max(min(240px, 50% - 10px), (100% - 5 * var(--gap)) / 6 - .1px), 1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
 #grid a { display: block; }
-.thumb { display: grid; place-items: center; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 16px; transition: opacity .2s; }
+.thumb { display: grid; place-items: center; aspect-ratio: 2 / 3; overflow: hidden; border-radius: var(--radius); transition: opacity .2s; }
 /* 화면 끝에 걸려 멈춘 것 */
 .thumb.resting { opacity: .35; }
 #grid a:is(:hover, :focus-visible) .thumb { opacity: 1; outline: 2px solid #fff; outline-offset: 4px; }
@@ -28,7 +28,7 @@ main { padding: 24px var(--side) 64px; }
 @keyframes appear { from { opacity: 0; } }
 html:has(#viewer[open]) { overflow: hidden; }
 #viewer figure { box-sizing: border-box; display: grid; place-items: center; width: 100%; height: 100%; margin: 0; padding: 32px 88px; }
-.film { position: relative; overflow: hidden; border-radius: 16px; transform-origin: 0 0; }
+.film { position: relative; overflow: hidden; border-radius: var(--radius); transform-origin: 0 0; }
 .film > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .film video { opacity: 0; transition: opacity .12s; }
 .film video.ready { opacity: 1; }

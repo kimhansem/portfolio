@@ -2,6 +2,7 @@
   color-scheme: dark;
   --bg: #1a1a1a;
   --text: #fff;
+  --radius: 12px; /* 썸네일 모서리. 코드 애니메이션 실험실도 같이 쓴다 */
   --header-h: 64px;
 }
 
@@ -42,8 +43,12 @@ a {
   gap: 16px;
   min-height: var(--header-h);
   padding: 16px 24px;
-  background-color: var(--bg);
   z-index: 1000;
+  pointer-events: none; /* 투명한 빈 곳 아래로 비치는 썸네일도 눌리게 */
+}
+
+.site-header a {
+  pointer-events: auto;
 }
 
 .logo {
@@ -103,6 +108,7 @@ a {
   width: 100%;
   height: auto;
   display: block;
+  border-radius: var(--radius);
 }
 
 .item-title {
@@ -229,6 +235,7 @@ a {
 .detail-images {
   width: calc(100% - var(--info-w));
   margin-left: var(--info-w);
+  padding-right: 24px;
   display: flex;
   flex-direction: column;
 }

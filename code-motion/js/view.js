@@ -17,10 +17,11 @@ window.Viewer = (cards, still, focus) => {
     film.style.width = `${Math.round(w * k)}px`; film.style.height = `${Math.round(h * k)}px`;
     box.style.setProperty('--w', film.style.width); box.style.setProperty('--top', `${Math.round(parseFloat(s.paddingTop) + (H - h * k) / 2)}px`); // 버튼은 영상 바로 옆에 붙는다
   }
-  // 썸네일과 큰 것 사이를 오간다. 모서리는 어느 크기에서나 16px로 보인다
+  // 썸네일과 큰 것 사이를 오간다. 모서리는 어느 크기에서나 썸네일과 똑같이 보인다(../styles.css의 --radius)
   function fly(film, from, back) {
     const to = film.getBoundingClientRect(), k = from.width / to.width;
-    return film.animate([{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${k})`, borderRadius: `${16 / k}px` }, { transform: 'none', borderRadius: '16px' }], { duration: back ? 320 : 460, easing: back ? 'cubic-bezier(.4, 0, .2, 1)' : EASE, direction: back ? 'reverse' : 'normal', fill: back ? 'both' : 'none' }).finished.catch(() => {});
+    const radius = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--radius'));
+    return film.animate([{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${k})`, borderRadius: `${radius / k}px` }, { transform: 'none', borderRadius: `${radius}px` }], { duration: back ? 320 : 460, easing: back ? 'cubic-bezier(.4, 0, .2, 1)' : EASE, direction: back ? 'reverse' : 'normal', fill: back ? 'both' : 'none' }).finished.catch(() => {});
   }
 
   // flight = 썸네일에서 커지는 움직임. 큰 영상을 여는 순간 화면이 멈칫해서, 다 커진 다음에 연다
