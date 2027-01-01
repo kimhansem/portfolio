@@ -1,0 +1,65 @@
+/* '코드 모션 실험' 탭. 원본(실험실/Type Animation)의 home.css에서 방문자 화면에 쓰는 것만 가져왔다.
+ * 머리와 바닥의 모양은 ../styles.css를 따르고, 여기서는 어두운 화면에 맞게 색만 바꾼다 */
+:root { color-scheme: dark; --side: min(80px, 5.6vw); scrollbar-width: none; } /* 스크롤은 되고 막대만 숨긴다 */
+html { scroll-behavior: auto; scroll-padding-top: var(--header-h); } /* 크게 보기를 닫을 때 썸네일의 자리를 바로 재야 해서(js/view.js) 부드러운 스크롤을 끈다 */
+::selection { background: #fff; color: #1a1a1a; }
+body { background: #1a1a1a; color: #fff; }
+.site-header { background: #1a1a1a; }
+
+main { padding: clamp(27px, 4vw, 58px) var(--side) 64px; }
+/* 제목은 창 너비를 꽉 채우는 그림이다. --pad는 글자 획에서 마우스를 올렸을 때 나오는 흰 박스까지의 여백.
+   양옆을 그만큼 들여서 박스의 왼쪽 끝이 그리드의 왼쪽 끝과 맞고, 제목이 좌우 대칭이다 */
+h1 { --pad: min(10px, .65vw); position: relative; margin: 0 0 36px; }
+h1 svg { position: relative; display: block; width: calc(100% - 2 * var(--pad)); height: auto; margin: 0 var(--pad); overflow: visible; fill: currentColor; pointer-events: none; }
+.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* 흰 박스. %는 그림에서 Oasis가 차지하는 자리다 */
+.oasis { position: absolute; left: 0; top: calc(2.56% - var(--pad)); width: calc((100% - 2 * var(--pad)) * .1654 + 2 * var(--pad)); height: calc(71.53% + 2 * var(--pad)); border-radius: .75vw; background: #fff; opacity: 0; cursor: pointer; transition: opacity .15s; }
+.first { transition: fill .15s; }
+.oasis:is(:hover, :focus-visible) { opacity: 1; outline: 0; }
+.oasis:is(:hover, :focus-visible) ~ svg .first { fill: #000; }
+
+/* 칸 수는 창 너비가 정한다. 한 칸은 240px 이상, 좁은 창에서도 두 칸은 지킨다 */
+/* 한 줄에 많아야 6장. 넓은 화면에서는 장수 대신 크기가 커진다 */
+#grid { --gap: clamp(14px, 1.4vw, 20px); display: grid; grid-template-columns: repeat(auto-fill, minmax(max(min(240px, 50% - 10px), (100% - 5 * var(--gap)) / 6 - .1px), 1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+#grid a { display: block; }
+.thumb { display: grid; place-items: center; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 16px; transition: opacity .2s; }
+/* 화면 끝에 걸려 멈춘 것 */
+.thumb.resting { opacity: .35; }
+#grid a:is(:hover, :focus-visible) .thumb { opacity: 1; outline: 2px solid #fff; outline-offset: 4px; }
+#grid a:focus-visible { outline: 0; }
+.thumb > * { grid-area: 1 / 1; display: block; height: 100%; min-height: 0; }
+.thumb :is(video, canvas) { opacity: 0; }
+.thumb > .wide { width: 100%; height: auto; }
+.thumb :is(video, canvas).ready { opacity: 1; }
+
+/* ---- 크게 보기 ---- */
+.lifted .thumb { visibility: hidden; } /* 이 썸네일이 떠올라서 커진 것처럼 보인다 */
+#viewer { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: none; color: #fff; outline: 0; touch-action: pan-y pinch-zoom; }
+#viewer::backdrop { background: rgb(0 0 0 / .95); }
+#viewer[open]::backdrop, #viewer[open] > :not(figure) { animation: appear .3s; }
+#viewer.closing::backdrop, #viewer.closing > :not(figure) { opacity: 0; transition: opacity .3s; }
+@keyframes appear { from { opacity: 0; } }
+html:has(#viewer[open]) { overflow: hidden; }
+#viewer figure { box-sizing: border-box; display: grid; place-items: center; width: 100%; height: 100%; margin: 0; padding: 32px 88px; }
+.film { position: relative; overflow: hidden; border-radius: 16px; transform-origin: 0 0; }
+.film > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.film video { opacity: 0; transition: opacity .12s; }
+.film video.ready { opacity: 1; }
+#viewer .name { display: none; } /* 번호와 이름은 원본의 방문자 화면에서도 숨긴다 */
+#viewer button { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: #b4b4b4; cursor: pointer; transition: background-color .15s, color .15s; }
+#viewer button:is(:hover, :focus-visible) { background: #363636; color: #fff; outline: 0; }
+#viewer button svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* 버튼은 영상 바로 옆에 모은다. --w와 --top은 영상의 너비와 위쪽 자리(js/view.js) */
+.prev { right: calc(50% + var(--w) / 2 + 16px); top: calc(50% - 46px); }
+.next, .close { left: calc(50% + var(--w) / 2 + 16px); }
+.next { top: calc(50% - 46px); }
+.close { top: var(--top); }
+@media (max-width: 700px) {
+  #viewer figure { padding: 68px 16px 84px; }
+  #viewer .prev, #viewer .next { top: auto; bottom: 14px; }
+  #viewer .prev { left: 10px; right: auto; } #viewer .next { left: auto; right: 10px; } #viewer .close { left: auto; right: 10px; top: calc(var(--top) - 54px); }
+}
+
+@media (max-width: 1000px) {
+  h1 { margin-bottom: 24px; }
+}

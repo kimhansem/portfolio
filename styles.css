@@ -51,7 +51,8 @@ a {
 }
 
 .gnb-link {
-  font-family: "Poppins", sans-serif;
+  font-family: "Poppins", "Gothic A1", sans-serif;
+  white-space: nowrap;
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -280,7 +281,12 @@ a {
   }
 
   .site-header {
+    gap: 8px;
     padding: 10px 12px;
+  }
+
+  .gnb {
+    gap: 0;
   }
 
   .gnb-link {
