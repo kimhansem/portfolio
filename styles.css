@@ -4,9 +4,10 @@
   --bar: #fafafa; /* 상단 메뉴 줄 */
   --text: #1a1a1a;
   --chip: #dedede; /* 지금 보고 있는 탭. 마우스를 올리면 탭도 뒤로가기도 --text 색이 된다 */
-  --chip-radius: 8px;
+  --chip-radius: 12px;
   --radius: 12px; /* 썸네일 모서리. Code Animation Lab도 같이 쓴다 */
   --header-h: 64px;
+  --header-x: 24px;
 }
 
 ::selection {
@@ -45,7 +46,8 @@ a {
   align-items: center;
   gap: 16px;
   min-height: var(--header-h);
-  padding: 12px 24px;
+  /* 오른쪽은 스크롤바 너비(100vw - 100%)만큼 덜 띄운다. 스크롤바가 있는 페이지와 없는 페이지에서 탭이 같은 자리에 온다 */
+  padding: 12px calc(var(--header-x) - (100vw - 100%)) 12px var(--header-x);
   background-color: var(--bar);
   z-index: 1000;
 }
@@ -281,8 +283,8 @@ a {
     --cols: 2;
   }
 
-  .site-header {
-    padding: 12px 16px;
+  :root {
+    --header-x: 16px;
   }
 }
 
@@ -339,7 +341,6 @@ a {
     justify-items: center;
     align-content: center;
     gap: 4px;
-    padding: 12px;
   }
 
   .logo {
