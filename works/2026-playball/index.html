@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[기본소득당] 2026 플레이볼 — Hansem Kim</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Gothic+A1:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+/* 이 작업에만 쓰는 스타일 */
+.detail-title, .detail-description { word-break: keep-all; }
+.detail-images video { border-radius: var(--radius); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="../../index.html">Hansem Kim</a>
+  <nav class="gnb">
+    <a class="gnb-link" href="../../cv.html">CV</a>
+    <a class="gnb-link active" href="../../index.html">WORKS</a>
+    <a class="gnb-link" href="../../code-motion/index.html">코드 애니메이션 실험실</a>
+  </nav>
+</header>
+
+<main class="detail-layout">
+  <aside class="detail-info">
+    <a class="back-link" href="../../index.html">← All work</a>
+    <h1 class="detail-title">[기본소득당] 2026 플레이볼</h1>
+    <p class="detail-date">2026</p>
+    <p class="detail-tags">#web #interaction</p>
+    <p class="detail-description">기본소득당의 2026 지방선거 후보를 야구 카드처럼 소개하는 웹사이트입니다. 카드를 한 장씩 넘겨 보거나, 전체 또는 지역별로 펼쳐 볼 수 있습니다. 카드를 누르면 뒤집히면서 후보의 약력과 정책 슬로건이 나옵니다.</p>
+  </aside>
+
+  <section class="detail-images">
+    <video src="01.mp4" poster="01.jpg" width="1920" height="1080" autoplay muted loop playsinline aria-label="2026 플레이볼 PC 화면: 후보 카드를 넘겨 보고, 전체와 지역별로 펼치고, 카드를 뒤집어 후보 정보를 보는 영상"></video>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>&copy; <span id="year"></span> Hansem Kim</p>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

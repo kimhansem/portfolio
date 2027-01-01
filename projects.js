@@ -2,6 +2,8 @@
 // page is a hand-tuned file: works/<id>/index.html. To add a work:
 // 1. Make a folder works/<id>/ with its images and its own index.html
 //    (copy another work's page as a starting point).
+//    Full-size sources go in works/<id>/original/, which git ignores;
+//    the page uses web-sized copies.
 // 2. Append one object to PROJECTS below:
 //    - `title`, `tags`: shown under the grid thumbnail. The work's page has
 //      its own copy of this text, so change both.
@@ -13,6 +15,13 @@
 //      thumbnail. Must be an image or gif — not a video.
 
 var PROJECTS = [
+  {
+    id: "2026-playball",
+    title: "[기본소득당] 2026 플레이볼",
+    tags: ["web", "interaction"],
+    size: "big",
+    thumbnail: "01.jpg"
+  },
   {
     id: "manual-phase-shifter",
     title: "수동위상변환장치",
