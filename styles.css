@@ -305,8 +305,20 @@ a {
   }
 }
 
-@media (max-width: 350px) {
-  .gnb-link {
-    padding: 6px 4px;
+/* Too narrow for the logo and the menu on one line */
+@media (max-width: 420px) {
+  :root {
+    --header-h: 76px;
+  }
+
+  .site-header {
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 0;
+  }
+
+  .gnb {
+    width: 100%;
+    margin-left: -10px;
   }
 }

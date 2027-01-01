@@ -1,4 +1,4 @@
-/* '코드 모션 실험' 탭. 실험실/Type Animation의 메인 페이지에서 방문자 화면만 가져온 것이다. 편집 화면과 순서 바꾸기는 원본에만 있다.
+/* '코드 애니메이션 실험실' 탭. 실험실/Type Animation의 메인 페이지에서 방문자 화면만 가져온 것이다. 편집 화면과 순서 바꾸기는 원본에만 있다.
  * 미리 만들어 둔 그림과 영상(thumbs/)을 늘어놓고, 누르면 크게 보여 준다(js/view.js).
  * 원본과 똑같은 파일: js/list.js, js/view.js, js/player.js, settings/order.js, thumbs/ */
 (() => {
@@ -127,8 +127,6 @@ for (const [i, id] of ids.entries()) {
   c.show(window.Thumbs?.[id]);
   cards.set(id, Object.assign(c, { link, title, number: String(i + 1).padStart(2, '0') }));
 }
-// 제목에 붙는 스타일 개수. 숫자도 윤곽선이다(index.html). 111.2 = 숫자 하나의 너비
-document.getElementById('count').innerHTML = [...String(cards.size)].map((n, i) => `<use href="#n${n}" x="${i * 111.2}"/>`).join('');
 document.getElementById('year').textContent = new Date().getFullYear();
 Viewer(cards, still, (id) => { viewing = id; for (const c of cards.values()) c.run(); });
 let sizing = 0;

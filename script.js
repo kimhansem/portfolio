@@ -11,10 +11,10 @@
 
     var media = document.createElement("a");
     media.className = "item-media";
-    media.href = "work.html?id=" + encodeURIComponent(project.id);
+    media.href = "works/" + project.id + "/index.html";
 
     var img = document.createElement("img");
-    img.src = "assets/works/" + project.id + "/" + project.thumbnail;
+    img.src = "works/" + project.id + "/" + project.thumbnail;
     img.alt = project.title;
     img.loading = "lazy";
     media.appendChild(img);

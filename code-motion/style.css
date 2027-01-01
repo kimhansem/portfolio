@@ -1,4 +1,4 @@
-/* '코드 모션 실험' 탭. 원본(실험실/Type Animation)의 home.css에서 방문자 화면에 쓰는 것만 가져왔다.
+/* '코드 애니메이션 실험실' 탭. 원본(실험실/Type Animation)의 home.css에서 방문자 화면에 쓰는 것만 가져왔다.
  * 머리와 바닥의 모양은 ../styles.css를 따르고, 여기서는 어두운 화면에 맞게 색만 바꾼다 */
 :root { color-scheme: dark; --side: min(80px, 5.6vw); scrollbar-width: none; } /* 스크롤은 되고 막대만 숨긴다 */
 html { scroll-behavior: auto; scroll-padding-top: var(--header-h); } /* 크게 보기를 닫을 때 썸네일의 자리를 바로 재야 해서(js/view.js) 부드러운 스크롤을 끈다 */
@@ -6,17 +6,7 @@ html { scroll-behavior: auto; scroll-padding-top: var(--header-h); } /* 크게 �
 body { background: #1a1a1a; color: #fff; }
 .site-header { background: #1a1a1a; }
 
-main { padding: clamp(27px, 4vw, 58px) var(--side) 64px; }
-/* 제목은 창 너비를 꽉 채우는 그림이다. --pad는 글자 획에서 마우스를 올렸을 때 나오는 흰 박스까지의 여백.
-   양옆을 그만큼 들여서 박스의 왼쪽 끝이 그리드의 왼쪽 끝과 맞고, 제목이 좌우 대칭이다 */
-h1 { --pad: min(10px, .65vw); position: relative; margin: 0 0 36px; }
-h1 svg { position: relative; display: block; width: calc(100% - 2 * var(--pad)); height: auto; margin: 0 var(--pad); overflow: visible; fill: currentColor; pointer-events: none; }
-.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* 흰 박스. %는 그림에서 Oasis가 차지하는 자리다 */
-.oasis { position: absolute; left: 0; top: calc(2.56% - var(--pad)); width: calc((100% - 2 * var(--pad)) * .1654 + 2 * var(--pad)); height: calc(71.53% + 2 * var(--pad)); border-radius: .75vw; background: #fff; opacity: 0; cursor: pointer; transition: opacity .15s; }
-.first { transition: fill .15s; }
-.oasis:is(:hover, :focus-visible) { opacity: 1; outline: 0; }
-.oasis:is(:hover, :focus-visible) ~ svg .first { fill: #000; }
+main { padding: 24px var(--side) 64px; }
 
 /* 칸 수는 창 너비가 정한다. 한 칸은 240px 이상, 좁은 창에서도 두 칸은 지킨다 */
 /* 한 줄에 많아야 6장. 넓은 화면에서는 장수 대신 크기가 커진다 */
@@ -58,8 +48,4 @@ html:has(#viewer[open]) { overflow: hidden; }
   #viewer figure { padding: 68px 16px 84px; }
   #viewer .prev, #viewer .next { top: auto; bottom: 14px; }
   #viewer .prev { left: 10px; right: auto; } #viewer .next { left: auto; right: 10px; } #viewer .close { left: auto; right: 10px; top: calc(var(--top) - 54px); }
-}
-
-@media (max-width: 1000px) {
-  h1 { margin-bottom: 24px; }
 }
