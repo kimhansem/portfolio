@@ -1,7 +1,6 @@
 /* 'Code Animation Lab' 탭. 원본(실험실/Type Animation)의 home.css에서 방문자 화면에 쓰는 것만 가져왔다.
  * 머리와 바닥의 모양은 ../styles.css를 따르고, 색만 어둡게 다시 정한다 */
-:root { color-scheme: dark; --bg: #1a1a1a; --bar: #242424; --text: #fff; --chip: #424242; view-transition-name: lab; }
-.site-header { view-transition-name: lab-header; } main { view-transition-name: lab-content; } /* 밝은 페이지와 오갈 때 색이 서서히 바뀐다(../styles.css) */
+:root { color-scheme: dark; --bg: #1a1a1a; --bar: #242424; --text: #fff; --chip: #424242; }
 :root { --side: min(80px, 5.6vw); scrollbar-width: none; } /* 스크롤은 되고 막대만 숨긴다 */
 html { scroll-behavior: auto; scroll-padding-top: var(--header-h); } /* 크게 보기를 닫을 때 썸네일의 자리를 바로 재야 해서(js/view.js) 부드러운 스크롤을 끈다 */
 
