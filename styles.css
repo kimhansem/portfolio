@@ -2,6 +2,8 @@
   color-scheme: dark;
   --bg: #1a1a1a;
   --text: #fff;
+  --chip: #363636; /* 탭에 마우스를 올렸을 때, 뒤로가기 버튼 */
+  --chip-radius: 8px;
   --radius: 12px; /* 썸네일 모서리. 코드 애니메이션 실험실도 같이 쓴다 */
   --header-h: 64px;
 }
@@ -72,6 +74,24 @@ a {
   font-weight: 500;
   letter-spacing: 0.04em;
   padding: 6px 14px;
+  border-radius: var(--chip-radius);
+  transition: background-color .15s, color .15s;
+}
+
+.gnb-link.active {
+  background-color: var(--text);
+  color: var(--bg);
+}
+
+@media (hover: hover) {
+  .gnb-link:not(.active):hover {
+    background-color: var(--chip);
+  }
+
+  .back-link:hover {
+    background-color: var(--text);
+    color: var(--bg);
+  }
 }
 
 /* Grid */
@@ -196,7 +216,13 @@ a {
 }
 
 .back-link {
+  display: inline-block;
   font-size: 14px;
+  line-height: 20px;
+  padding: 6px 14px;
+  border-radius: var(--chip-radius);
+  background-color: var(--chip);
+  transition: background-color .15s, color .15s;
 }
 
 .detail-info {
@@ -325,17 +351,20 @@ a {
 /* Too narrow for the logo and the menu on one line */
 @media (max-width: 420px) {
   :root {
-    --header-h: 76px;
+    --header-h: 80px;
   }
 
   .site-header {
     flex-wrap: wrap;
     align-content: center;
-    gap: 0;
+    gap: 4px 0;
+  }
+
+  .logo {
+    line-height: 24px;
   }
 
   .gnb {
     width: 100%;
-    margin-left: -10px;
   }
 }
