@@ -4,7 +4,7 @@
   --text: #fff;
   --chip: #363636; /* 지금 보고 있는 탭. 마우스를 올리면 탭도 뒤로가기도 --text 색이 된다 */
   --chip-radius: 8px;
-  --radius: 12px; /* 썸네일 모서리. 코드 애니메이션 실험실도 같이 쓴다 */
+  --radius: 12px; /* 썸네일 모서리. Code Animation Lab도 같이 쓴다 */
   --header-h: 64px;
 }
 

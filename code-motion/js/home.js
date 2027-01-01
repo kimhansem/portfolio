@@ -1,4 +1,4 @@
-/* '코드 애니메이션 실험실' 탭. 실험실/Type Animation의 메인 페이지에서 방문자 화면만 가져온 것이다. 편집 화면과 순서 바꾸기는 원본에만 있다.
+/* 'Code Animation Lab' 탭. 실험실/Type Animation의 메인 페이지에서 방문자 화면만 가져온 것이다. 편집 화면과 순서 바꾸기는 원본에만 있다.
  * 미리 만들어 둔 그림과 영상(thumbs/)을 늘어놓고, 누르면 크게 보여 준다(js/view.js).
  * 원본과 똑같은 파일: js/list.js, js/view.js, js/player.js, settings/order.js, thumbs/ */
 (() => {
