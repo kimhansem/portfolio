@@ -7,7 +7,7 @@ main { padding: 24px var(--side) 64px; }
 
 /* 칸 수는 창 너비가 정한다. 한 칸은 240px 이상, 좁은 창에서도 두 칸은 지킨다 */
 /* 한 줄에 많아야 6장. 넓은 화면에서는 장수 대신 크기가 커진다 */
-#grid { --gap: clamp(14px, 1.4vw, 20px); display: grid; grid-template-columns: repeat(auto-fill, minmax(max(min(240px, 50% - 10px), (100% - 5 * var(--gap)) / 6 - .1px), 1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+#grid { --gap: 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(max(min(240px, 50% - 10px), (100% - 5 * var(--gap)) / 6 - .1px), 1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
 #grid a { display: block; }
 .thumb { display: grid; place-items: center; aspect-ratio: 2 / 3; overflow: hidden; border-radius: var(--radius); transition: opacity .2s; }
 /* 화면 끝에 걸려 멈춘 것 */
