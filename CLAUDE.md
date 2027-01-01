@@ -1,5 +1,5 @@
 # Working rules for this repo
 
 - Freely edit local files (code, config, file structure) without asking for confirmation first.
-- **Commit and push automatically** — when a change is finished and checked, commit it and push to `main` without asking. `main` is the live site (GitHub Pages), so a push publishes it.
+- **Commit and push at sensible checkpoints, not after every change** — use your own judgment and don't ask. Let small tweaks pile up locally and push them together once a piece of work is settled (e.g. a feature or a round of adjustments is done and checked). `main` is the live site (GitHub Pages), so a push publishes it.
 - No need to create branches or open/merge PRs — everything goes directly to `main`.

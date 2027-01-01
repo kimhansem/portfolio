@@ -175,7 +175,7 @@ a {
 /* Work detail page: fixed left info panel + scrolling right image column */
 
 .detail-layout {
-  --info-w: max(19%, 200px);
+  --info-w: max(20.9%, 220px);
   display: flex;
 }
 
@@ -221,7 +221,6 @@ a {
   margin-left: var(--info-w);
   display: flex;
   flex-direction: column;
-  gap: 16px;
 }
 
 .detail-images img,
@@ -303,5 +302,11 @@ a {
 
   .cv-period {
     width: auto;
+  }
+}
+
+@media (max-width: 350px) {
+  .gnb-link {
+    padding: 6px 4px;
   }
 }
