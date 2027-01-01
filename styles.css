@@ -1,5 +1,13 @@
 :root {
+  color-scheme: dark;
+  --bg: #1a1a1a;
+  --text: #fff;
   --header-h: 64px;
+}
+
+::selection {
+  background: var(--text);
+  color: var(--bg);
 }
 
 * {
@@ -14,7 +22,8 @@ body {
   margin: 0;
   font-family: "Gothic A1", "Poppins", sans-serif;
   font-weight: 400;
-  background-color: #eee;
+  background-color: var(--bg);
+  color: var(--text);
 }
 
 a {
@@ -33,6 +42,7 @@ a {
   gap: 16px;
   min-height: var(--header-h);
   padding: 16px 24px;
+  background-color: var(--bg);
   z-index: 1000;
 }
 
