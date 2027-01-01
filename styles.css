@@ -2,7 +2,7 @@
   color-scheme: dark;
   --bg: #1a1a1a;
   --text: #fff;
-  --chip: #363636; /* 탭에 마우스를 올렸을 때, 뒤로가기 버튼 */
+  --chip: #363636; /* 지금 보고 있는 탭. 마우스를 올리면 탭도 뒤로가기도 --text 색이 된다 */
   --chip-radius: 8px;
   --radius: 12px; /* 썸네일 모서리. 코드 애니메이션 실험실도 같이 쓴다 */
   --header-h: 64px;
@@ -79,15 +79,11 @@ a {
 }
 
 .gnb-link.active {
-  background-color: var(--text);
-  color: var(--bg);
+  background-color: var(--chip);
 }
 
 @media (hover: hover) {
-  .gnb-link:not(.active):hover {
-    background-color: var(--chip);
-  }
-
+  .gnb-link:hover,
   .back-link:hover {
     background-color: var(--text);
     color: var(--bg);
@@ -220,8 +216,8 @@ a {
   font-size: 14px;
   line-height: 20px;
   padding: 6px 14px;
+  margin-left: -14px; /* 상자가 안 보일 때 글자가 제목과 같은 선에서 시작하게 */
   border-radius: var(--chip-radius);
-  background-color: var(--chip);
   transition: background-color .15s, color .15s;
 }
 
