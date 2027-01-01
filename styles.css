@@ -6,7 +6,7 @@
   --chip: #dedede; /* 지금 보고 있는 탭. 마우스를 올리면 탭도 뒤로가기도 --text 색이 된다 */
   --chip-radius: 12px;
   --radius: 12px; /* 썸네일 모서리. Code Animation Lab도 같이 쓴다 */
-  --header-h: 64px;
+  --header-h: 56px;
   --header-x: 24px;
 }
 
@@ -47,7 +47,7 @@ a {
   gap: 16px;
   min-height: var(--header-h);
   /* 오른쪽은 스크롤바 너비(100vw - 100%)만큼 덜 띄운다. 스크롤바가 있는 페이지와 없는 페이지에서 탭이 같은 자리에 온다 */
-  padding: 12px calc(var(--header-x) - (100vw - 100%)) 12px var(--header-x);
+  padding: 8px calc(var(--header-x) - (100vw - 100%)) 8px var(--header-x);
   background-color: var(--bar);
   z-index: 1000;
 }
@@ -128,19 +128,31 @@ a {
 }
 
 .item-title {
-  font-size: 14px;
+  font-size: 18px;
+  font-weight: 500;
   line-height: 1.4;
-  padding: 10px 2px 4px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  padding: 12px 2px 8px;
   margin: 0;
   text-align: left;
 }
 
 .item-tags {
-  font-size: 12px;
-  line-height: 1.4;
-  padding: 0 2px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0 2px 28px;
   margin: 0;
-  text-align: left;
+}
+
+.item-tags li {
+  font-size: 14px;
+  line-height: 20px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background-color: var(--chip);
 }
 
 /* CV page */

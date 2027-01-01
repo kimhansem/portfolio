@@ -23,9 +23,13 @@
     title.className = "item-title";
     title.textContent = project.title;
 
-    var tags = document.createElement("p");
+    var tags = document.createElement("ul");
     tags.className = "item-tags";
-    tags.textContent = project.tags.map(function (t) { return "#" + t; }).join(" ");
+    project.tags.forEach(function (t) {
+      var tag = document.createElement("li");
+      tag.textContent = t;
+      tags.appendChild(tag);
+    });
 
     article.appendChild(media);
     article.appendChild(title);
