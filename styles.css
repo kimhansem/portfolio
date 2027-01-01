@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light; /* Code Animation Lab만 어둡다: code-motion/style.css에서 아래 색을 다시 정한다 */
+  color-scheme: light;
   --bg: #eee;
   --bar: #fafafa; /* 상단 메뉴 줄 */
   --text: #1a1a1a;
